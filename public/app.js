@@ -250,7 +250,7 @@ const llm=async(messages,onPartial,signal,gen)=>{
   try{
     let r;
     try{
-      r=await fetch(API_URL,{method:'POST',headers:{'content-type':'application/json'},signal:ac.signal,
+      r=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'content-type':'application/json'},signal:ac.signal,
         body:JSON.stringify({messages,profile:gen?gen.profile:'lesson',temperature:gen?gen.temperature:undefined,max_tokens:gen?gen.maxTokens:undefined})});
     }catch(e){throw{code:ac.signal.aborted&&!signal.aborted?'timeout':'network'}}
     let data=null;try{data=await r.json()}catch(e){}
