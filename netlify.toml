@@ -1,0 +1,18 @@
+# Netlify: сайт из папки public, серверная функция из netlify/functions
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+  command = ""
+
+[functions]
+  node_bundler = "esbuild"
+
+# Системный промпт и скрипты всегда свежие после деплоя
+[[headers]]
+  for = "/*.md"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "no-cache"

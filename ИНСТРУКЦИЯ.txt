@@ -1,0 +1,43 @@
+ШАГ 0. СОБРАТЬ ПАПКУ
+1) Распакуйте старый hana-site.zip.
+2) Распакуйте этот архив поверх него (с заменой файлов).
+   Из старого архива должны остаться: public/styles.css, public/hana-core.js,
+   public/hana-system-prompt.md, public/assets/hana-idle.webp, public/assets/hana-talk.webp.
+3) Если есть терминал (Mac/Linux): bash check.sh — покажет, всё ли на месте.
+
+ШАГ 1. GITHUB ЧЕРЕЗ БРАУЗЕР (без терминала)
+1) github.com → «+» справа вверху → New repository → имя, например hana-site →
+   Private или Public → Create repository.
+2) На странице пустого репозитория нажмите ссылку «uploading an existing file».
+3) Откройте папку hana-site у себя и выделите ВСЁ, что ВНУТРИ неё
+   (netlify.toml, README.md, папки public и netlify), и перетащите в окно браузера.
+   Важно: перетаскивать содержимое, а не саму папку hana-site, иначе netlify.toml
+   окажется не в корне репозитория.
+   Chrome и Edge сохраняют вложенные папки при перетаскивании.
+4) Внизу нажмите Commit changes.
+5) Проверьте: в корне репозитория видны netlify.toml, public, netlify.
+   Внутри public есть папка assets с двумя .webp.
+   (.gitignore на Mac может не перетащиться — это не страшно.)
+
+ШАГ 1 (ВАРИАНТ). GITHUB ЧЕРЕЗ ТЕРМИНАЛ
+  cd hana-site
+  git init
+  git add .
+  git commit -m "Hana: first version"
+  git branch -M main
+  git remote add origin https://github.com/ВАШ_ЛОГИН/hana-site.git
+  git push -u origin main
+
+ШАГ 2. NETLIFY
+1) app.netlify.com → Add new project → Import an existing project → GitHub →
+   выберите репозиторий hana-site.
+2) Настройки сборки подтянутся из netlify.toml (Publish directory: public,
+   Functions directory: netlify/functions). Build command оставьте пустым.
+3) Перед деплоем или сразу после: Site configuration → Environment variables →
+   Add a variable → ANTHROPIC_API_KEY = ваш ключ (отметьте как secret).
+4) Deploys → Trigger deploy → Deploy site (обязательно после добавления ключа).
+5) Откройте адрес https://….netlify.app в Chrome или Safari, нажмите
+   «Начать урок ▶», разрешите микрофон.
+
+ДАЛЬШЕ: чтобы обновить сайт, загрузите изменённые файлы в репозиторий
+(Add file → Upload files) — Netlify пересоберёт сайт сам.
