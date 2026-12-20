@@ -1,4 +1,8 @@
+[functions]
+  directory = "netlify/functions"
+
 [[redirects]]
-  from = "/api/chat"
-  to = "/.netlify/functions/chat"
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
   status = 200
+  force = true
