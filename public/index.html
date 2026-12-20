@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Хана: английский для детей</title>
+<meta name="description" content="Голосовой урок английского для детей 6–11 лет с весёлым персонажем Ханой. Ребёнок нажимает большую кнопку микрофона и говорит, а Хана отвечает голосом и текстом, может повторить фразу или дать подсказку. Светлый лавандовый игровой дизайн для планшета, похоже на говорящего репетитора.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><h1>Хана</h1><span>· English</span><span class="stars" id="stars" hidden><svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-9 2.6-3 9-2.8 4-1 5.6 6 0 2.8-5.6 6-4-1-9-2.8-2.6-3Z"/></svg><b id="starsN">0</b></span></header>
+<section class="stage" id="stage">
+  <div class="ava noimg" id="ava" data-state="idle">
+    <div class="ava-bob"><div class="ava-pop"><div class="ava-frame">
+      <img class="idle" id="imgIdle" src="assets/hana-idle.webp" alt="Хана" draggable="false">
+      <img class="talk" id="imgTalk" src="assets/hana-talk.webp" alt="" aria-hidden="true" draggable="false">
+    </div></div></div>
+    <svg class="spark s1" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-9 2-2 9 0 2 2 0 9-2 2-9 0-2-2Z"/></svg>
+    <svg class="spark s2" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-9 2-2 9 0 2 2 0 9-2 2-9 0-2-2Z"/></svg>
+    <svg class="spark s3" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-9 2-2 9 0 2 2 0 9-2 2-9 0-2-2Z"/></svg>
+  </div>
+  <div class="bubble" id="bubble" aria-live="polite">Привет! Нажми «Начать урок ▶», и начнём!</div>
+  <div class="zoo" id="zoo" hidden></div>
+  <button id="startBtn">Начать урок ▶</button>
+  <div class="acts" id="acts" hidden>
+    <button class="chip again" id="againBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Послушать ещё раз</button>
+    <button class="chip hint" id="hintBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Подсказка</button>
+    <button class="chip zoo-chip" id="zooBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="9" r="2"/><circle cx="10" cy="5" r="2"/><circle cx="14" cy="5" r="2"/><circle cx="18" cy="9" r="2"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5c0 2-2 2.5-4 2.5S8 19 8 17z"/></svg>Игра: зверята</button>
+    <button class="chip" id="resumeBtn" hidden>Вернуться к игре</button>
+  </div>
+</section>
+<div class="dock">
+  <div id="live"></div>
+  <button id="mic" disabled aria-label="Говорить">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="8" y="2" width="8" height="13" rx="4" fill="currentColor"/><path d="M4.5 11a7.5 7.5 0 0 0 15 0M12 18.5V22"/></svg>
+  </button>
+  <div id="status">Сначала нажми «Начать урок»</div>
+</div>
+<details class="hist" id="hist">
+  <summary>История и ввод текстом</summary>
+  <div class="hbody">
+    <div id="log"><p class="empty">Пока пусто</p></div>
+    <p class="note" id="voiceInfo"></p>
+    <button type="button" class="chip" id="copyBtn">Скопировать последние 20 вопросов и ответов</button>
+    <textarea id="copyBox" readonly hidden style="width:100%;min-height:200px;border-radius:16px;border:2px solid var(--soft);padding:12px;font:15px/1.4 Nunito,sans-serif"></textarea>
+    <form id="type" autocomplete="off">
+      <input id="typed" placeholder="Напечатать ответ…" aria-label="Напечатать ответ">
+      <button type="submit">Отправить</button>
+    </form>
+  </div>
+</details>
+<details class="hist" id="settings">
+  <summary>Настройки для взрослых</summary>
+  <div class="hbody">
+    <label class="fld">Ребёнок говорит в микрофон на
+      <select id="sttLang">
+        <option value="en-US">английском (лучше для слов и игр)</option>
+        <option value="ru-RU">русском (лучше для болтовни)</option>
+      </select>
+    </label>
+    <div class="acts" style="justify-content:flex-start">
+      <button type="button" class="chip" id="resetLesson">Начать урок заново</button>
+    </div>
+    <p class="note">Прогресс урока хранится только в этом браузере.</p>
+  </div>
+</details>
+<p class="note">Для родителей: Хана — персонаж, которым управляет ИИ (Claude). Она не просит личных данных, но ИИ может ошибаться, поэтому лучше быть рядом.</p>
+</div>
+
+<script src="hana-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
