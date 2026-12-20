@@ -50,24 +50,33 @@ export async function handler(event) {
       });
     }
 
-    const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: systemPrompt }],
-        },
-        contents,
-        generationConfig: {
-          temperature: 0.7,
-        },
-      }),
-    });
+    let response;
+    let data;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: systemPrompt }],
+          },
+          contents,
+          generationConfig: {
+            temperature: 0.7,
+          },
+        }),
+      });
 
-    const data = await response.json();
+      data = await response.json();
+
+      if (response.ok || (response.status !== 503 && response.status !== 429) || attempt === 3) {
+        break;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+    }
 
     if (!response.ok) {
       return {
