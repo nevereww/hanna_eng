@@ -1,0 +1,170 @@
+/* Светлый лавандовый игровой дизайн для планшета; крупный микрофон — на первом плане */
+:root{
+  --bg1:#fbf9ff;
+  --bg2:#efe9ff;
+  --card:#ffffff;
+  --ink:#1e1633;
+  --muted:#655a82;
+  --accent:#7c4dff;
+  --accent2:#ff6b9d;
+  --mint:#16a34a;
+  --soft:#e8e0ff;
+  --shadow:0 14px 36px rgba(76,41,168,.12);
+  --r:28px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:linear-gradient(165deg,var(--bg1),var(--bg2));color:var(--ink);font-family:'Nunito',system-ui,-apple-system,sans-serif;font-size:18px;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.wrap{max-width:740px;margin:0 auto;padding:18px 18px 44px;min-height:100dvh;display:flex;flex-direction:column;gap:16px}
+
+/* Шапка */
+.top{display:flex;align-items:center;gap:10px}
+.top h1{margin:0;font-family:'Rubik',sans-serif;font-weight:800;font-size:30px;letter-spacing:-.02em;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.top span{color:var(--muted);font-weight:700;font-size:16px}
+.stars{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#fff8db;border:2px solid #fde047;color:#854d0e;padding:5px 13px;border-radius:999px;font-family:'Rubik',sans-serif;font-weight:800;font-size:17px;box-shadow:0 4px 12px rgba(234,179,8,.18)}
+.stars svg{width:20px;height:20px;fill:#facc15;flex:none}
+.stars[hidden]{display:none}
+
+/* Сцена с Ханой и облачком речи */
+.stage{background:var(--card);border-radius:var(--r);padding:24px 22px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;position:relative;overflow:hidden}
+.stage::before{content:"";position:absolute;inset:-40px -40px auto;height:150px;background:radial-gradient(circle at 50% 0%,rgba(124,77,255,.11),transparent 70%);pointer-events:none}
+
+/* Аватар: покоится, слушает, говорит (переключение кадров + покачивание), радуется */
+.ava{--bob-y:0px;--bob-r:0deg;--pop-s:1;position:relative;width:176px;height:176px;display:grid;place-items:center;user-select:none}
+.ava-bob{width:100%;height:100%;display:grid;place-items:center;transform:translateY(var(--bob-y)) rotate(var(--bob-r));will-change:transform}
+.ava-pop{width:100%;height:100%;display:grid;place-items:center;transform:scale(var(--pop-s));will-change:transform}
+.ava-frame{position:relative;width:164px;height:164px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,var(--soft));border:4px solid #fff;box-shadow:0 10px 26px rgba(124,77,255,.22),0 0 0 3px rgba(124,77,255,.16);overflow:hidden}
+.ava-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;pointer-events:none}
+.ava-frame img.talk{opacity:0}
+.ava.mouth-open .ava-frame img.talk{opacity:1}
+
+/* Запасной круг, если картинок ещё нет */
+.ava.noimg .ava-frame{display:grid;place-items:center;background:linear-gradient(145deg,#ede7ff,#ffd6e7)}
+.ava.noimg .ava-frame img{display:none}
+.ava.noimg .ava-frame::before{content:"Х";font-family:'Rubik',sans-serif;font-weight:800;font-size:68px;color:var(--accent);line-height:1}
+.ava.noimg .ava-frame::after{content:"";position:absolute;width:44px;height:12px;bottom:34px;border-radius:0 0 24px 24px;background:#e11d48;transition:height .12s ease,border-radius .12s ease}
+.ava.noimg.mouth-open .ava-frame::after{height:24px;border-radius:8px 8px 24px 24px}
+
+/* Состояния: спокойное дыхание, внимательное слушание, живая речь, радость */
+.ava[data-state="idle"] .ava-bob{animation:hana-breathe 3.4s ease-in-out infinite}
+.ava[data-state="listening"] .ava-frame{box-shadow:0 10px 26px rgba(255,107,157,.28),0 0 0 4px rgba(255,107,157,.45)}
+.ava[data-state="listening"] .ava-bob{animation:hana-listen 2s ease-in-out infinite}
+.ava[data-state="speaking"] .ava-frame{box-shadow:0 12px 30px rgba(124,77,255,.32),0 0 0 4px rgba(124,77,255,.35)}
+.ava[data-state="speaking"] .ava-bob{animation:hana-talk-bob .52s ease-in-out infinite}
+.ava.happy .ava-pop{animation:hana-happy .75s cubic-bezier(.34,1.56,.64,1)}
+
+/* Искорки радости вокруг портрета */
+.spark{position:absolute;width:20px;height:20px;fill:var(--accent2);opacity:0;pointer-events:none}
+.spark.s1{top:6px;right:12px;fill:#f59e0b}
+.spark.s2{bottom:14px;left:6px;fill:var(--accent);width:16px;height:16px}
+.spark.s3{top:44%;right:-4px;fill:var(--accent2);width:14px;height:14px}
+.ava.happy .spark.s1{animation:spark-pop .9s ease-out forwards}
+.ava.happy .spark.s2{animation:spark-pop .9s .12s ease-out forwards}
+.ava.happy .spark.s3{animation:spark-pop .9s .22s ease-out forwards}
+
+@keyframes hana-breathe{0%,100%{--bob-y:0px;--bob-r:0deg}50%{--bob-y:-5px;--bob-r:.6deg}}
+@keyframes hana-listen{0%,100%{--bob-y:-2px;--bob-r:-2deg}50%{--bob-y:-6px;--bob-r:2deg}}
+@keyframes hana-talk-bob{0%,100%{--bob-y:0px;--bob-r:-1.5deg}50%{--bob-y:-7px;--bob-r:1.5deg}}
+@keyframes hana-happy{0%{--pop-s:1}35%{--pop-s:1.13}70%{--pop-s:.97}100%{--pop-s:1}}
+@keyframes spark-pop{0%{opacity:0;transform:scale(.3) rotate(0deg)}35%{opacity:1}100%{opacity:0;transform:scale(1.25) translateY(-14px) rotate(75deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  .ava .ava-bob,.ava .ava-pop,.ava .spark{animation:none!important}
+  .ava{--bob-y:0px;--bob-r:0deg;--pop-s:1}
+}
+
+.bubble{font-size:24px;line-height:1.42;font-weight:700;max-width:34ch;min-height:2.8em;display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.bubble b{color:var(--accent);font-weight:800;background:#f3efff;padding:0 7px;border-radius:10px}
+.bubble i{font-style:normal;color:var(--muted);font-size:.86em}
+
+/* Кнопка старта и быстрые действия */
+#startBtn{background:linear-gradient(135deg,var(--accent),#9570ff);color:#fff;font-family:'Rubik',sans-serif;font-weight:700;font-size:21px;padding:15px 32px;border-radius:999px;box-shadow:0 10px 24px rgba(124,77,255,.32);transition:transform .12s ease}
+#startBtn:active{transform:scale(.97)}
+
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.acts[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:7px;background:#f5f1ff;color:var(--ink);font-weight:700;font-size:15px;padding:9px 15px;border-radius:999px;border:1.5px solid var(--soft);transition:background .12s,transform .12s}
+.chip:hover:not(:disabled){background:#ebe4ff}
+.chip:active:not(:disabled){transform:scale(.97)}
+.chip:disabled{opacity:.4;cursor:default}
+.chip svg{width:17px;height:17px;flex:none}
+.chip.hint{background:#fff8e6;border-color:#fde68a;color:#78350f}
+.chip.hint:hover:not(:disabled){background:#fef0c7}
+.chip.zoo-chip{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+.chip.zoo-chip:hover:not(:disabled){background:#d1fae5}
+
+/* Мини-игра «Сматчим!» */
+.stage.gaming .ava{width:104px;height:104px}
+.stage.gaming .ava-frame{width:96px;height:96px;border-width:3px}
+.stage.gaming.noimg .ava-frame::before{font-size:40px}
+.stage.gaming .bubble{font-size:19px;min-height:0;max-width:44ch}
+.stage.gaming{padding:16px 18px;gap:12px}
+.zoo{width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.zoo[hidden]{display:none}
+.zcard{background:linear-gradient(160deg,#faf7ff,#f2ecff);border:2px solid var(--soft);border-radius:22px;padding:14px 24px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:210px}
+.zpic{font-size:64px;line-height:1.15}
+.zen{font-family:'Rubik',sans-serif;font-weight:800;font-size:28px;color:var(--accent)}
+.zru{font-size:16px;font-weight:700;color:var(--muted)}
+.zdots{display:flex;gap:7px;margin-top:6px}
+.zdots i{width:9px;height:9px;border-radius:50%;background:#d8ccff;display:block}
+.zdots i.on{background:var(--accent);transform:scale(1.2)}
+.zrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.zgo{background:linear-gradient(135deg,var(--mint),#22c55e);color:#fff;font-family:'Rubik',sans-serif;font-weight:700;font-size:16px;padding:10px 20px;border-radius:999px;box-shadow:0 6px 16px rgba(22,163,74,.25)}
+.zgo:active{transform:scale(.97)}
+.zgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.zcol{display:flex;flex-direction:column;gap:9px}
+.zcol h3{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.zw,.za{background:#f7f4ff;border:2.5px solid #dfd5ff;border-radius:18px;min-height:58px;padding:8px 12px;display:grid;place-items:center;font-weight:800;transition:transform .12s,background .15s,border-color .15s}
+.zw{font-family:'Rubik',sans-serif;font-size:20px;color:var(--ink)}
+.za{font-size:34px;line-height:1.1}
+.zw:hover:not(:disabled),.za:hover:not(:disabled){background:#efe9ff;border-color:#b79eff}
+.zw.sel,.za.sel{background:#ede5ff;border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,77,255,.22);transform:scale(1.03)}
+.zw.done,.za.done{background:#dcfce7;border-color:#86efac;color:#166534;opacity:.72;cursor:default}
+.zw.pop,.za.pop{animation:zpop .45s ease}
+.zw.shake,.za.shake{background:#fee2e2;border-color:#f87171;animation:zshake .4s ease}
+@keyframes zpop{0%{transform:scale(1)}45%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes zshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.zdone{font-family:'Rubik',sans-serif;font-weight:800;font-size:22px;color:var(--mint)}
+.zpics{font-size:40px;letter-spacing:6px}
+
+/* Нижняя панель с главным микрофоном */
+.dock{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0}
+#live{min-height:24px;color:var(--muted);font-weight:700;font-size:17px;text-align:center}
+#mic{width:112px;height:112px;border-radius:50%;background:linear-gradient(145deg,var(--accent),#6534f5);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px rgba(124,77,255,.35),0 0 0 8px rgba(124,77,255,.12);transition:transform .14s ease,box-shadow .2s ease,background .2s ease}
+#mic svg{width:44px;height:44px}
+#mic:hover:not(:disabled){transform:scale(1.04)}
+#mic:active:not(:disabled){transform:scale(.95)}
+#mic:disabled{background:#c9c2de;box-shadow:none;cursor:not-allowed}
+#mic.on{background:linear-gradient(145deg,var(--accent2),#e11d48);box-shadow:0 14px 32px rgba(225,29,72,.38),0 0 0 10px rgba(255,107,157,.22);animation:pulse 1.3s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 14px 32px rgba(225,29,72,.38),0 0 0 8px rgba(255,107,157,.2)}50%{box-shadow:0 14px 36px rgba(225,29,72,.45),0 0 0 18px rgba(255,107,157,.06)}}
+#status{font-weight:700;color:var(--muted);font-size:16px;text-align:center;min-height:22px}
+
+/* Скрытые по умолчанию история и настройки */
+details.hist{background:rgba(255,255,255,.72);border-radius:20px;padding:2px 16px;box-shadow:0 6px 20px rgba(76,41,168,.06)}
+details.hist>summary{list-style:none;cursor:pointer;padding:12px 0;font-weight:800;color:var(--muted);font-size:15px;display:flex;align-items:center;justify-content:space-between}
+details.hist>summary::-webkit-details-marker{display:none}
+details.hist>summary::after{content:"+";font-size:20px;line-height:1}
+details.hist[open]>summary::after{content:"−"}
+.hbody{padding:4px 0 14px;display:flex;flex-direction:column;gap:12px}
+#log{max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.m{padding:9px 13px;border-radius:16px;max-width:86%;font-size:16px;line-height:1.35}
+.m.h{background:#f2edff;align-self:flex-start}
+.m.k{background:var(--accent);color:#fff;align-self:flex-end}
+.empty{color:var(--muted);font-size:15px;margin:0}
+#type{display:flex;gap:8px}
+#typed{flex:1;min-width:0;border:2px solid var(--soft);background:#fff;border-radius:16px;padding:10px 14px;font-size:16px}
+#type button{background:var(--accent);color:#fff;font-weight:700;padding:10px 18px;border-radius:16px;font-size:16px}
+
+.fld{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;color:var(--muted)}
+.fld select{border:2px solid var(--soft);background:#fff;border-radius:14px;padding:9px 12px;font-size:15px;color:var(--ink);font-weight:700}
+
+.note{font-size:13px;color:var(--muted);text-align:center;line-height:1.45;margin:4px 0 0}
+
+@media (max-width:520px){
+  .bubble{font-size:21px}
+  #mic{width:104px;height:104px}
+  #mic svg{width:40px;height:40px}
+}
